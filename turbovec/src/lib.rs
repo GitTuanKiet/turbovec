@@ -39,12 +39,16 @@ pub mod encode;
 pub mod error;
 pub mod id_map;
 pub mod io;
+#[cfg(feature = "mmap")]
+pub mod mmap;
 pub mod pack;
 pub mod rotation;
 pub mod search;
 
 pub use error::{AddError, ConstructError};
 pub use id_map::IdMapIndex;
+#[cfg(feature = "mmap")]
+pub use mmap::{tvi_path, write_tvi_from_tv, write_tvi_index, MmapTurboQuantIndex};
 
 use std::path::Path;
 use std::sync::OnceLock;
